@@ -1,0 +1,46 @@
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Noto Sans SC, Inter, sans-serif'}}}%%
+flowchart LR
+    subgraph Input["输入上下文"]
+        S["今日金句<br/>scripture"]
+        U["用户上下文<br/>life_stage<br/>recent_moods<br/>recent_topics"]
+    end
+
+    subgraph RAG["检索增强"]
+        Q["Qdrant 向量库<br/>过往内容<br/>神学语料"]
+        Ret["相关片段<br/>top-K"]
+    end
+
+    subgraph Gen["生成"]
+        SP["System Prompt v0.x<br/>(8 条神学红线)<br/>cached"]
+        Claude["Claude Opus 4.7<br/>adaptive thinking<br/>effort: high"]
+    end
+
+    subgraph Safety["安全护栏"]
+        F1["红线扫描<br/>(关键词 + 模式)"]
+        F2["人工抽检<br/>(每日 5%)"]
+    end
+
+    Out["输出到用户<br/>标注 'AI 辅助生成'"]
+
+    S --> Claude
+    U --> Q
+    Q --> Ret
+    Ret --> Claude
+    SP --> Claude
+    Claude --> F1
+    F1 -->|通过| Out
+    F1 -->|疑似违规| F2
+    F2 -->|确认安全| Out
+    F2 -->|确认违规| Block["拦截 · 备用模板<br/>+ 报警"]
+
+    classDef input fill:#fef3e7,stroke:#c9956b,color:#5a3f25
+    classDef rag fill:#e0e7ff,stroke:#3a57c4,color:#1a2552
+    classDef gen fill:#1a2552,stroke:#3a57c4,color:#fff
+    classDef safety fill:#fff,stroke:#dc2626,color:#7f1d1d
+    classDef out fill:#d1fae5,stroke:#065f46,color:#064e3b
+
+    class S,U input
+    class Q,Ret rag
+    class SP,Claude gen
+    class F1,F2,Block safety
+    class Out out

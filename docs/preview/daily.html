@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>每日同行 · WAW敬声</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#eef2ff',
+                100: '#e0e7ff',
+                500: '#3a57c4',
+                600: '#2e46a5',
+                700: '#243781',
+                900: '#1a2552',
+              },
+              accent: {
+                50: '#fdf8f3',
+                400: '#dcae87',
+                500: '#c9956b',
+                700: '#8a6336',
+                900: '#5a3f25',
+              },
+              cream: '#fdfaf5',
+              ink: '#1a2552',
+            },
+            fontFamily: {
+              sans: ['Noto Sans SC', 'Inter', 'system-ui', 'sans-serif'],
+              serif: ['Noto Serif SC', 'Georgia', 'serif'],
+            },
+            boxShadow: {
+              soft: '0 1px 2px rgba(26,37,82,0.04), 0 8px 24px rgba(26,37,82,0.06)',
+              card: '0 1px 2px rgba(26,37,82,0.04), 0 16px 40px rgba(26,37,82,0.08)',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background:
+          radial-gradient(at 10% -10%, #fef3e7 0%, transparent 50%),
+          radial-gradient(at 90% 0%, #e9eefc 0%, transparent 50%),
+          #fdfaf5;
+        min-height: 100vh;
+      }
+      .ink-grad {
+        background: linear-gradient(135deg, #1a2552 0%, #3a57c4 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+      }
+      .streak-dot {
+        background: linear-gradient(135deg, #c9956b 0%, #dcae87 100%);
+        box-shadow: 0 2px 8px rgba(201, 149, 107, 0.4);
+      }
+      .pulse-soft {
+        animation: pulseSoft 3s ease-in-out infinite;
+      }
+      @keyframes pulseSoft {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.55; }
+      }
+      .fade-up {
+        animation: fadeUp 0.6s cubic-bezier(0.32, 0.72, 0, 1) both;
+      }
+      .fade-up-1 { animation-delay: 0.05s; }
+      .fade-up-2 { animation-delay: 0.15s; }
+      .fade-up-3 { animation-delay: 0.25s; }
+      .fade-up-4 { animation-delay: 0.35s; }
+      .fade-up-5 { animation-delay: 0.45s; }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body class="font-sans text-ink antialiased">
+    <!-- 顶部导航 -->
+    <header class="glass sticky top-0 z-30 border-b border-ink/5">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <a href="#" class="flex items-center gap-2">
+          <div class="grid h-9 w-9 place-items-center rounded-xl bg-ink text-cream font-serif text-lg font-bold">敬</div>
+          <div class="leading-tight">
+            <div class="text-sm font-semibold tracking-wider">WAW 敬声</div>
+            <div class="text-[10px] tracking-[0.2em] text-ink/50">AI WORSHIP COMPANION</div>
+          </div>
+        </a>
+        <nav class="hidden items-center gap-1 text-sm md:flex">
+          <a class="rounded-full bg-ink/5 px-4 py-2 font-medium text-ink" href="#">每日同行</a>
+          <a class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5" href="#">敬拜时刻</a>
+          <a class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5" href="#">万国祷告</a>
+          <a class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5" href="#">同行人</a>
+          <a class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5" href="#">福声 VOG</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button class="hidden rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5 md:block">下载 App</button>
+          <div class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-accent-400 to-accent-700 text-white text-sm font-semibold">JS</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-6 py-10">
+      <!-- 日期与打卡 -->
+      <section class="fade-up flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs tracking-[0.3em] text-primary-500">DAILY WALK · 每日同行</p>
+          <h1 class="mt-2 font-serif text-4xl md:text-5xl">2026 年 5 月 14 日 · 星期四</h1>
+          <p class="mt-2 text-ink/60">在日常中看见神的恩典。每天 15 分钟，与神同行。</p>
+        </div>
+        <div class="glass flex items-center gap-3 rounded-2xl px-4 py-3 shadow-soft">
+          <div class="streak-dot grid h-10 w-10 place-items-center rounded-xl text-white">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M13.5 0.67s.74 1.84.96 4.38C13.92 6.04 13.07 6.36 12 6.36c-2 0-3.5-1.5-3.5-3.5 0-.43.07-.84.2-1.21C5.5 3.36 3 7.04 3 11.5 3 16.74 7.26 21 12.5 21S22 16.74 22 11.5C22 6.07 17.07 0.67 13.5 0.67z"/></svg>
+          </div>
+          <div class="leading-tight">
+            <div class="text-xs uppercase tracking-widest text-ink/50">连续打卡</div>
+            <div class="font-serif text-2xl">28 天</div>
+          </div>
+          <button class="ml-2 rounded-full bg-ink px-4 py-2 text-sm text-cream hover:bg-primary-600">完成今日</button>
+        </div>
+      </section>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <!-- 左侧主栏 -->
+        <div class="space-y-6 lg:col-span-2">
+          <!-- 今日金句 -->
+          <article class="fade-up fade-up-1 relative overflow-hidden rounded-3xl bg-white p-8 shadow-card md:p-12">
+            <div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-accent-50 blur-2xl"></div>
+            <div class="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-primary-50 blur-2xl"></div>
+            <div class="relative">
+              <div class="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-accent-500">
+                <span class="h-px w-6 bg-accent-500"></span>今日金句
+              </div>
+              <blockquote class="mt-6 font-serif text-3xl leading-snug md:text-4xl">
+                耶和华是我的牧者，<br />
+                我必不至缺乏。
+              </blockquote>
+              <p class="mt-6 text-ink/50">— 诗篇 23:1</p>
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <button class="flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-cream hover:bg-primary-600">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  聆听朗读
+                </button>
+                <button class="flex items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm hover:bg-ink/5">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  生成分享卡
+                </button>
+                <button class="flex items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm hover:bg-ink/5">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+                  收藏
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI 个性化默想 -->
+          <article class="fade-up fade-up-2 rounded-3xl border border-primary-100 bg-gradient-to-br from-primary-50/60 to-white p-8">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="relative grid h-10 w-10 place-items-center rounded-full bg-primary-500 text-white text-sm font-serif font-bold">
+                  P
+                  <span class="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-400 pulse-soft"></span>
+                </div>
+                <div class="leading-tight">
+                  <div class="text-sm font-semibold">保罗 · Paul</div>
+                  <div class="text-xs text-ink/50">AI 敬拜伴侣 · 根据你最近的状态生成</div>
+                </div>
+              </div>
+              <span class="rounded-full bg-primary-500/10 px-3 py-1 text-xs font-medium text-primary-700">AI 辅助生成</span>
+            </div>
+
+            <h3 class="mt-6 font-serif text-2xl">为焦虑者预备的水边</h3>
+            <p class="mt-4 leading-loose text-ink/80">
+              我注意到你这周提到了"工作压力"与"睡不好"。"耶和华是我的牧者"这一句，最先回应的，是<span class="bg-accent-50 px-1">不安</span>。
+              牧者的工作，是把羊带到可以躺下的地方——不是更高的山顶，而是<span class="bg-accent-50 px-1">青草地与可安歇的水边</span>。
+              今天的功课不是"做更多"，而是允许自己"被牵引"。
+            </p>
+
+            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+              <button class="flex items-center justify-between rounded-2xl border border-ink/10 bg-white px-4 py-3 text-left text-sm hover:border-primary-500">
+                <span>换一个默想角度</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 text-ink/40" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+              </button>
+              <button class="flex items-center justify-between rounded-2xl border border-ink/10 bg-white px-4 py-3 text-left text-sm hover:border-primary-500">
+                <span>我想和保罗聊聊</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 text-ink/40" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 引导祷告 -->
+          <article class="fade-up fade-up-3 rounded-3xl bg-ink p-8 text-cream">
+            <div class="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-cream/60">
+              <span class="h-px w-6 bg-cream/60"></span>引导祷告
+            </div>
+            <p class="mt-6 font-serif text-2xl leading-relaxed">
+              "主啊，当我以为前路太陡时，<br class="hidden md:inline" />
+              提醒我，你只要求我跟上你的步伐，<br class="hidden md:inline" />
+              不是我自己跑得多快。<br />
+              让我今天能在你里面，真正<em class="not-italic text-accent-400">安歇</em>。"
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <button class="flex items-center gap-3 rounded-full bg-cream px-5 py-3 text-sm font-medium text-ink hover:bg-white">
+                <span class="grid h-8 w-8 place-items-center rounded-full bg-ink text-cream">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                陪你祷告 · 1 分 32 秒
+              </button>
+              <div class="flex items-center gap-1 text-xs text-cream/60">
+                <span class="grid h-6 w-6 place-items-center rounded-full bg-cream/10">🙏</span>
+                今日已有 <span class="font-semibold text-cream">3,482</span> 位同行人祷告
+              </div>
+            </div>
+          </article>
+
+          <!-- 一句感恩 -->
+          <article class="fade-up fade-up-4 rounded-3xl bg-white p-8 shadow-soft">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs uppercase tracking-[0.3em] text-accent-500">一句感恩</div>
+                <h3 class="mt-2 font-serif text-2xl">今天有什么让你心里一暖？</h3>
+              </div>
+              <div class="text-xs text-ink/50">将自动写入你的灵性日记</div>
+            </div>
+            <div class="mt-5 rounded-2xl border border-dashed border-ink/15 bg-cream/40 p-5">
+              <textarea
+                rows="3"
+                placeholder="例如：早晨咖啡的香气、同事一句无心的鼓励、女儿牵我的手过马路…"
+                class="w-full resize-none bg-transparent text-base placeholder:text-ink/30 focus:outline-none"
+              ></textarea>
+              <div class="mt-3 flex items-center justify-between text-xs text-ink/40">
+                <div class="flex gap-2">
+                  <button class="rounded-full bg-ink/5 px-3 py-1 hover:bg-ink/10">🎤 语音输入</button>
+                  <button class="rounded-full bg-ink/5 px-3 py-1 hover:bg-ink/10">✨ AI 帮我润色</button>
+                </div>
+                <button class="rounded-full bg-ink px-4 py-1.5 text-cream hover:bg-primary-600">保存</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 右侧侧栏 -->
+        <aside class="space-y-6">
+          <!-- 同行人状态 -->
+          <div class="fade-up fade-up-2 rounded-3xl bg-white p-6 shadow-soft">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-xl">你的祷告圈</h3>
+              <a href="#" class="text-xs text-primary-500 hover:underline">进入 →</a>
+            </div>
+            <div class="mt-4 flex -space-x-2">
+              <div class="grid h-9 w-9 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-rose-300 to-rose-500 text-xs text-white">L</div>
+              <div class="grid h-9 w-9 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-sky-300 to-sky-500 text-xs text-white">W</div>
+              <div class="grid h-9 w-9 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-emerald-300 to-emerald-500 text-xs text-white">Z</div>
+              <div class="grid h-9 w-9 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-amber-300 to-amber-500 text-xs text-white">M</div>
+              <div class="grid h-9 w-9 place-items-center rounded-full border-2 border-white bg-ink/5 text-xs text-ink/60">+3</div>
+            </div>
+            <div class="mt-4 space-y-3 text-sm">
+              <div class="rounded-xl bg-cream/60 p-3">
+                <div class="text-xs text-ink/50">小琳 · 2 小时前</div>
+                <p class="mt-1">"母亲下周做手术，请代祷 🙏"</p>
+                <button class="mt-2 text-xs font-medium text-primary-600">Amen · 5</button>
+              </div>
+              <div class="rounded-xl bg-cream/60 p-3">
+                <div class="text-xs text-ink/50">阿伟 · 昨天</div>
+                <p class="mt-1">"面试通过了！感谢主 🎉"</p>
+                <button class="mt-2 text-xs font-medium text-primary-600">为他喜乐 · 12</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 本周国家 -->
+          <div class="fade-up fade-up-3 relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-900 to-primary-500 p-6 text-cream">
+            <div class="absolute right-0 top-0 -translate-y-4 translate-x-4 text-9xl opacity-10">🇪🇹</div>
+            <div class="relative">
+              <div class="text-xs uppercase tracking-[0.3em] text-cream/60">本周为万国祷告</div>
+              <h3 class="mt-2 font-serif text-3xl">埃塞俄比亚</h3>
+              <p class="mt-3 text-sm text-cream/80">
+                人口 1.27 亿。福音派教会增长迅速，但北部冲突让大量信徒流离。本周一起为和平与传道人代祷。
+              </p>
+              <button class="mt-5 rounded-full bg-cream px-4 py-2 text-sm font-medium text-ink hover:bg-white">
+                我为埃塞俄比亚祷告 →
+              </button>
+              <div class="mt-3 text-xs text-cream/60">已有 <span class="font-semibold text-cream">12,047</span> 位同行人本周代祷</div>
+            </div>
+          </div>
+
+          <!-- 福声推荐 -->
+          <div class="fade-up fade-up-4 rounded-3xl bg-white p-6 shadow-soft">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-xl">福声 · 今日推荐</h3>
+              <a href="#" class="text-xs text-primary-500 hover:underline">全部 →</a>
+            </div>
+            <a href="#" class="mt-4 flex gap-3 rounded-2xl border border-ink/5 p-3 hover:border-primary-500">
+              <div class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent-400 to-accent-700 text-white">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="truncate font-medium">EP.42 · 当生活让你只想躺平</div>
+                <div class="mt-1 text-xs text-ink/50">陈牧师 · 27 分钟</div>
+                <div class="mt-2 flex gap-1">
+                  <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">焦虑</span>
+                  <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">职场</span>
+                </div>
+              </div>
+            </a>
+            <a href="#" class="mt-2 flex gap-3 rounded-2xl border border-ink/5 p-3 hover:border-primary-500">
+              <div class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-900 text-white">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="truncate font-medium">EP.41 · 安息日不是奖励，是必需</div>
+                <div class="mt-1 text-xs text-ink/50">林师母 · 19 分钟</div>
+                <div class="mt-2 flex gap-1">
+                  <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">安息</span>
+                  <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">家庭</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 底部模块导航 -->
+      <section class="fade-up fade-up-5 mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <a href="#" class="group rounded-2xl border-2 border-primary-500 bg-primary-500/5 p-5">
+          <div class="text-[10px] uppercase tracking-[0.2em] text-primary-500">Daily Walk</div>
+          <div class="mt-1 font-serif text-xl">每日同行</div>
+        </a>
+        <a href="#" class="group rounded-2xl border border-ink/10 p-5 hover:border-primary-500 hover:-translate-y-0.5 transition">
+          <div class="text-[10px] uppercase tracking-[0.2em] text-ink/40">Worship</div>
+          <div class="mt-1 font-serif text-xl">敬拜时刻</div>
+        </a>
+        <a href="#" class="group rounded-2xl border border-ink/10 p-5 hover:border-primary-500 hover:-translate-y-0.5 transition">
+          <div class="text-[10px] uppercase tracking-[0.2em] text-ink/40">Nations</div>
+          <div class="mt-1 font-serif text-xl">万国祷告</div>
+        </a>
+        <a href="#" class="group rounded-2xl border border-ink/10 p-5 hover:border-primary-500 hover:-translate-y-0.5 transition">
+          <div class="text-[10px] uppercase tracking-[0.2em] text-ink/40">Companions</div>
+          <div class="mt-1 font-serif text-xl">同行人</div>
+        </a>
+        <a href="#" class="group rounded-2xl border border-ink/10 p-5 hover:border-primary-500 hover:-translate-y-0.5 transition">
+          <div class="text-[10px] uppercase tracking-[0.2em] text-ink/40">VOG</div>
+          <div class="mt-1 font-serif text-xl">福声播客</div>
+        </a>
+      </section>
+
+      <footer class="mt-16 border-t border-ink/10 pt-8 text-center text-xs text-ink/40">
+        © 2026 JingSheng Community · Built with grace · <a href="#" class="hover:text-ink/60">下载 App</a> · <a href="#" class="hover:text-ink/60">关于</a>
+      </footer>
+    </main>
+  </body>
+</html>

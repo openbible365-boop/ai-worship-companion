@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>移动端样机 · WAW敬声</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#3a57c4', 600: '#2e46a5', 900: '#1a2552' },
+              accent: { 50: '#fdf8f3', 400: '#dcae87', 500: '#c9956b', 700: '#8a6336' },
+              cream: '#fdfaf5',
+              ink: '#1a2552',
+            },
+            fontFamily: {
+              sans: ['Noto Sans SC', 'Inter', 'sans-serif'],
+              serif: ['Noto Serif SC', 'Georgia', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background: linear-gradient(135deg, #1a2552 0%, #2e46a5 100%);
+        min-height: 100vh;
+      }
+      /* iPhone 机身 */
+      .phone-frame {
+        width: 390px;
+        height: 844px;
+        border-radius: 56px;
+        background: #1a1a1f;
+        padding: 12px;
+        box-shadow:
+          0 0 0 2px #333 inset,
+          0 60px 100px rgba(0,0,0,0.5),
+          0 30px 60px rgba(0,0,0,0.3);
+        position: relative;
+      }
+      .phone-screen {
+        width: 100%;
+        height: 100%;
+        border-radius: 44px;
+        overflow: hidden;
+        position: relative;
+        background: #fdfaf5;
+      }
+      /* 摄像头岛 */
+      .dynamic-island {
+        position: absolute;
+        top: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 124px;
+        height: 36px;
+        background: #000;
+        border-radius: 20px;
+        z-index: 10;
+      }
+      .pulse-soft { animation: pulseSoft 3s ease-in-out infinite; }
+      @keyframes pulseSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+    </style>
+  </head>
+  <body class="font-sans antialiased">
+    <main class="mx-auto max-w-7xl px-6 py-12">
+      <header class="mb-10 text-center text-cream">
+        <p class="text-xs tracking-[0.3em] text-accent-400">MOBILE MOCKUP</p>
+        <h1 class="mt-2 font-serif text-4xl">App 移动端样机</h1>
+        <p class="mt-2 text-cream/70">三屏并排 · iPhone 15 Pro 实际尺寸 (390 × 844 pt)</p>
+      </header>
+
+      <div class="flex flex-wrap justify-center gap-10">
+
+        <!-- 屏 1: 每日同行 -->
+        <div class="phone-frame">
+          <div class="dynamic-island"></div>
+          <div class="phone-screen">
+            <!-- 状态栏 -->
+            <div class="flex items-center justify-between px-8 pt-4 pb-3 text-xs font-semibold text-ink">
+              <span>9:41</span>
+              <span class="flex gap-1">●●●  ●●  ▮▮▮</span>
+            </div>
+
+            <!-- 顶部 -->
+            <div class="px-6 pt-8">
+              <p class="text-[10px] tracking-[0.3em] text-primary-500">DAILY WALK</p>
+              <h1 class="mt-1 font-serif text-2xl text-ink">5 月 14 日</h1>
+              <p class="text-xs text-ink/50">星期四 · 在日常中看见恩典</p>
+            </div>
+
+            <!-- 打卡 -->
+            <div class="mx-6 mt-4 flex items-center justify-between rounded-2xl bg-white p-3 shadow-sm">
+              <div class="flex items-center gap-2">
+                <div class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent-400 to-accent-700 text-xs text-white">🔥</div>
+                <div>
+                  <div class="text-[10px] uppercase tracking-widest text-ink/50">连续</div>
+                  <div class="font-serif text-lg text-ink">28 天</div>
+                </div>
+              </div>
+              <button class="rounded-full bg-ink px-3 py-1.5 text-xs text-cream">完成今日</button>
+            </div>
+
+            <!-- 今日金句 -->
+            <div class="mx-6 mt-4 rounded-2xl bg-gradient-to-br from-accent-50 to-white p-5 shadow-sm">
+              <p class="text-[10px] uppercase tracking-widest text-accent-500">今日金句</p>
+              <p class="mt-2 font-serif text-lg leading-snug text-ink">
+                耶和华是我的牧者，<br/>我必不至缺乏。
+              </p>
+              <p class="mt-2 text-[11px] text-ink/50">— 诗篇 23:1</p>
+            </div>
+
+            <!-- AI 默想 -->
+            <div class="mx-6 mt-3 rounded-2xl border border-primary-100 bg-primary-50/30 p-4">
+              <div class="flex items-center gap-2">
+                <div class="relative grid h-7 w-7 place-items-center rounded-full bg-primary-500 font-serif text-xs font-bold text-white">
+                  P
+                  <span class="pulse-soft absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border border-white bg-emerald-400"></span>
+                </div>
+                <div class="text-[11px] font-medium text-ink">保罗 · AI 敬拜伴侣</div>
+              </div>
+              <p class="mt-2 font-serif text-sm leading-relaxed text-ink">
+                为焦虑者预备的水边
+              </p>
+              <p class="mt-1 text-[11px] leading-relaxed text-ink/70">
+                我注意到你这周提到"工作压力"。牧者的工作，是把羊带到可以躺下的地方...
+              </p>
+              <button class="mt-2 text-[10px] font-medium text-primary-600">继续读 →</button>
+            </div>
+
+            <!-- 底部 tab -->
+            <div class="absolute bottom-0 left-0 right-0 border-t border-ink/5 bg-white/95 backdrop-blur">
+              <div class="grid grid-cols-5 py-2 text-[10px]">
+                <button class="flex flex-col items-center text-primary-500">
+                  <span class="text-base">☀️</span>
+                  <span>同行</span>
+                </button>
+                <button class="flex flex-col items-center text-ink/40">
+                  <span class="text-base">🎶</span>
+                  <span>敬拜</span>
+                </button>
+                <button class="flex flex-col items-center text-ink/40">
+                  <span class="text-base">🌍</span>
+                  <span>万国</span>
+                </button>
+                <button class="flex flex-col items-center text-ink/40">
+                  <span class="text-base">🤝</span>
+                  <span>同行人</span>
+                </button>
+                <button class="flex flex-col items-center text-ink/40">
+                  <span class="text-base">🎙️</span>
+                  <span>福声</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 屏 2: 敬拜短视频 -->
+        <div class="phone-frame">
+          <div class="dynamic-island"></div>
+          <div class="phone-screen" style="background: #0a0a0f;">
+            <div class="flex items-center justify-between px-8 pt-4 pb-3 text-xs font-semibold text-white">
+              <span>9:41</span>
+              <span class="flex gap-1">●●●  ●●  ▮▮▮</span>
+            </div>
+
+            <!-- 全屏视频 -->
+            <div class="absolute inset-0 z-0" style="background: radial-gradient(circle at 30% 20%, #6b4f8a 0%, #2d1b4e 60%, #0a0a0f 100%);">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
+            </div>
+
+            <!-- 顶部小标题 -->
+            <div class="relative px-6 pt-10 text-white">
+              <p class="text-[10px] tracking-[0.3em] text-accent-400">WORSHIP MOMENTS</p>
+              <div class="mt-1 flex gap-3 text-sm">
+                <button class="font-semibold text-white">推荐</button>
+                <button class="text-white/50">关注</button>
+                <button class="text-white/50">最新</button>
+              </div>
+            </div>
+
+            <!-- 右侧操作栏 -->
+            <div class="absolute bottom-32 right-4 flex flex-col items-center gap-4 text-white">
+              <button class="flex flex-col items-center">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-white/10 backdrop-blur">♥</span>
+                <span class="text-[10px] mt-1">2.4k</span>
+              </button>
+              <button class="flex flex-col items-center">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-white/10 backdrop-blur">💬</span>
+                <span class="text-[10px] mt-1">84</span>
+              </button>
+              <button class="flex flex-col items-center">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-white/10 backdrop-blur">↗</span>
+                <span class="text-[10px] mt-1">分享</span>
+              </button>
+              <button class="flex flex-col items-center">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-accent-500 backdrop-blur">🎤</span>
+                <span class="text-[10px] mt-1">跟唱</span>
+              </button>
+            </div>
+
+            <!-- 底部歌词 + 信息 -->
+            <div class="absolute bottom-16 left-0 right-16 px-6 text-white">
+              <p class="font-serif text-base leading-snug text-white/60">主，你是我心中渴慕</p>
+              <p class="font-serif text-lg leading-snug text-white">在 你 里 面 我 得 安 息</p>
+              <p class="font-serif text-base leading-snug text-white/40">在 你 里 面 我 不 再 挂 虑</p>
+
+              <div class="mt-3 flex items-center gap-2">
+                <div class="grid h-8 w-8 place-items-center rounded-full bg-white/20 text-xs">🎤</div>
+                <div class="min-w-0 text-xs">
+                  <div class="truncate font-semibold">心中渴慕 · 小羊诗歌</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 进度条 -->
+            <div class="absolute bottom-14 left-0 right-0 h-0.5 bg-white/20">
+              <div class="h-full w-1/3 bg-white"></div>
+            </div>
+
+            <!-- 底部 tab -->
+            <div class="absolute bottom-0 left-0 right-0 bg-black/40 backdrop-blur">
+              <div class="grid grid-cols-5 py-2 text-[10px] text-white/40">
+                <button class="flex flex-col items-center">☀️<span>同行</span></button>
+                <button class="flex flex-col items-center text-white">🎶<span>敬拜</span></button>
+                <button class="flex flex-col items-center">🌍<span>万国</span></button>
+                <button class="flex flex-col items-center">🤝<span>同行人</span></button>
+                <button class="flex flex-col items-center">🎙️<span>福声</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 屏 3: 同行人/祷告圈 -->
+        <div class="phone-frame">
+          <div class="dynamic-island"></div>
+          <div class="phone-screen">
+            <div class="flex items-center justify-between px-8 pt-4 pb-3 text-xs font-semibold text-ink">
+              <span>9:41</span>
+              <span class="flex gap-1">●●●  ●●  ▮▮▮</span>
+            </div>
+
+            <div class="px-6 pt-8">
+              <p class="text-[10px] tracking-[0.3em] text-primary-500">COMPANIONS</p>
+              <h1 class="mt-1 font-serif text-2xl text-ink">三月小组</h1>
+              <div class="mt-2 flex -space-x-2">
+                <div class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-rose-300 to-rose-500 text-[10px] text-white">L</div>
+                <div class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-sky-300 to-sky-500 text-[10px] text-white">W</div>
+                <div class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-emerald-300 to-emerald-500 text-[10px] text-white">Z</div>
+                <div class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-amber-300 to-amber-500 text-[10px] text-white">M</div>
+                <div class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-cream text-[10px] text-ink">你</div>
+              </div>
+            </div>
+
+            <!-- 动态 -->
+            <div class="mt-4 space-y-2 px-6 pb-32">
+              <article class="rounded-2xl bg-white p-4 shadow-sm">
+                <div class="flex items-center gap-2">
+                  <div class="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-rose-300 to-rose-500 text-[10px] text-white">L</div>
+                  <div class="text-xs">
+                    <span class="font-semibold text-ink">小琳</span>
+                    <span class="text-ink/50"> · 2h · 代祷</span>
+                  </div>
+                </div>
+                <p class="mt-2 text-xs leading-relaxed text-ink">
+                  母亲下周做心脏支架手术。请大家代祷 🙏
+                </p>
+                <div class="mt-2 flex gap-1">
+                  <span class="rounded-full bg-primary-50 px-1.5 py-0.5 text-[9px] text-primary-700">家人</span>
+                  <span class="rounded-full bg-primary-50 px-1.5 py-0.5 text-[9px] text-primary-700">健康</span>
+                </div>
+                <div class="mt-3 flex items-center justify-between text-[11px]">
+                  <button class="rounded-full bg-accent-500/10 px-2.5 py-1 font-medium text-accent-700">🙏 Amen · 5</button>
+                  <button class="text-ink/50">💬 4</button>
+                </div>
+              </article>
+
+              <article class="rounded-2xl bg-white p-4 shadow-sm">
+                <div class="flex items-center gap-2">
+                  <div class="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-sky-300 to-sky-500 text-[10px] text-white">W</div>
+                  <div class="text-xs">
+                    <span class="font-semibold text-ink">阿伟</span>
+                    <span class="text-ink/50"> · 昨天 · 见证</span>
+                  </div>
+                </div>
+                <p class="mt-2 text-xs leading-relaxed text-ink">
+                  面试通过了！等了两个月终于有结果 🎉
+                </p>
+                <div class="mt-3 flex items-center justify-between text-[11px]">
+                  <button class="rounded-full bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-700">🎉 为他喜乐 · 12</button>
+                  <button class="text-ink/50">💬 6</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- 底部 tab -->
+            <div class="absolute bottom-0 left-0 right-0 border-t border-ink/5 bg-white/95 backdrop-blur">
+              <div class="grid grid-cols-5 py-2 text-[10px]">
+                <button class="flex flex-col items-center text-ink/40">☀️<span>同行</span></button>
+                <button class="flex flex-col items-center text-ink/40">🎶<span>敬拜</span></button>
+                <button class="flex flex-col items-center text-ink/40">🌍<span>万国</span></button>
+                <button class="flex flex-col items-center text-primary-500">🤝<span>同行人</span></button>
+                <button class="flex flex-col items-center text-ink/40">🎙️<span>福声</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center text-sm text-cream/60">
+        三屏对应主要场景：早晨灵修 / 通勤敬拜 / 睡前代祷
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "WAW敬声",
+    "slug": "jswaw",
+    "scheme": "jswaw",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.jingsheng.waw",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.jingsheng.waw",
+      "adaptiveIcon": {
+        "backgroundColor": "#fdfaf5"
+      }
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

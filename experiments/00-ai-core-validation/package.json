@@ -1,0 +1,20 @@
+{
+  "name": "ai-core-validation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sprint 00 — validate that Claude can generate high-quality personalized devotional content before building anything else",
+  "scripts": {
+    "demo": "tsx --env-file=.env src/demo.ts",
+    "generate": "tsx --env-file=.env src/generate.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.36.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2"
+  }
+}

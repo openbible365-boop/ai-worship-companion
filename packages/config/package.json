@@ -1,0 +1,15 @@
+{
+  "name": "@jswaw/config",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./index.js",
+  "scripts": {
+    "lint": "echo 'config lint TBD'",
+    "clean": "rm -rf node_modules"
+  },
+  "files": [
+    "eslint",
+    "tsconfig",
+    "tailwind"
+  ]
+}

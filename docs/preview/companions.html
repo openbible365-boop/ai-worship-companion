@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>同行人 · WAW敬声</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#3a57c4', 600: '#2e46a5', 700: '#243781', 900: '#1a2552' },
+              accent: { 400: '#dcae87', 500: '#c9956b', 700: '#8a6336' },
+              cream: '#fdfaf5',
+              ink: '#1a2552',
+            },
+            fontFamily: {
+              sans: ['Noto Sans SC', 'Inter', 'sans-serif'],
+              serif: ['Noto Serif SC', 'Georgia', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background:
+          radial-gradient(at 10% -10%, #fef3e7 0%, transparent 50%),
+          radial-gradient(at 90% 0%, #e9eefc 0%, transparent 50%),
+          #fdfaf5;
+        min-height: 100vh;
+      }
+      .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+      .amen-pulse {
+        animation: amenPulse 1.6s ease-out;
+      }
+      @keyframes amenPulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+      }
+    </style>
+  </head>
+  <body class="font-sans text-ink antialiased">
+    <header class="glass sticky top-0 z-30 border-b border-ink/5">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="grid h-9 w-9 place-items-center rounded-xl bg-ink text-cream font-serif text-lg font-bold">敬</div>
+          <div class="text-sm font-semibold tracking-wider">WAW 敬声</div>
+        </a>
+        <nav class="hidden gap-1 text-sm md:flex">
+          <a href="daily.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">每日同行</a>
+          <a href="worship.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">敬拜时刻</a>
+          <a href="nations.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">万国祷告</a>
+          <a href="companions.html" class="rounded-full bg-ink/5 px-4 py-2 font-medium">同行人</a>
+          <a href="vog.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">福声 VOG</a>
+        </nav>
+        <div class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-accent-400 to-accent-700 text-sm font-semibold text-white">JS</div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-6 py-10">
+      <!-- 标题 + 切换 -->
+      <section class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs tracking-[0.3em] text-primary-500">COMPANIONS</p>
+          <h1 class="mt-2 font-serif text-4xl md:text-5xl">同行人</h1>
+          <p class="mt-2 text-ink/60">独自灵修是孤单的，有人同行就不一样了。</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="rounded-full bg-ink px-4 py-2 text-sm text-cream">祷告圈</button>
+          <button class="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5">见证墙</button>
+          <button class="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5">匿名守望</button>
+        </div>
+      </section>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_22rem]">
+        <!-- 主栏：祷告圈 -->
+        <section class="space-y-6">
+          <!-- 我的小组卡 -->
+          <article class="overflow-hidden rounded-3xl bg-white shadow-soft">
+            <!-- 小组头 -->
+            <div class="relative bg-gradient-to-br from-primary-500 to-primary-900 p-6 text-cream">
+              <div class="flex items-start justify-between">
+                <div>
+                  <div class="text-xs uppercase tracking-[0.3em] text-cream/60">我的祷告圈</div>
+                  <h2 class="mt-2 font-serif text-2xl">三月小组</h2>
+                  <div class="mt-1 text-sm text-cream/70">5 位成员 · 已同行 8 个月</div>
+                </div>
+                <button class="rounded-full bg-white/10 px-3 py-1.5 text-xs hover:bg-white/20">⚙ 设置</button>
+              </div>
+              <div class="mt-4 flex -space-x-2">
+                <div class="grid h-9 w-9 place-items-center rounded-full border-2 border-primary-900 bg-gradient-to-br from-rose-300 to-rose-500 text-xs text-white">L</div>
+                <div class="grid h-9 w-9 place-items-center rounded-full border-2 border-primary-900 bg-gradient-to-br from-sky-300 to-sky-500 text-xs text-white">W</div>
+                <div class="grid h-9 w-9 place-items-center rounded-full border-2 border-primary-900 bg-gradient-to-br from-emerald-300 to-emerald-500 text-xs text-white">Z</div>
+                <div class="grid h-9 w-9 place-items-center rounded-full border-2 border-primary-900 bg-gradient-to-br from-amber-300 to-amber-500 text-xs text-white">M</div>
+                <div class="grid h-9 w-9 place-items-center rounded-full border-2 border-primary-900 bg-cream text-xs text-ink">你</div>
+              </div>
+              <!-- 健康度指示 -->
+              <div class="mt-5 flex gap-2 text-xs">
+                <span class="rounded-full bg-emerald-400/20 px-2 py-1 text-emerald-300">✓ 互动率 80%</span>
+                <span class="rounded-full bg-emerald-400/20 px-2 py-1 text-emerald-300">✓ 支持率 92%</span>
+              </div>
+            </div>
+
+            <!-- 圈内动态 -->
+            <div class="divide-y divide-ink/5">
+              <!-- 动态 1 -->
+              <div class="p-6">
+                <div class="flex items-start gap-3">
+                  <div class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-rose-300 to-rose-500 text-sm text-white">L</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2">
+                      <div class="font-semibold">小琳</div>
+                      <div class="text-xs text-ink/40">· 2 小时前 · 代祷请求</div>
+                    </div>
+                    <p class="mt-2 leading-relaxed">
+                      母亲下周二要做心脏支架手术，年纪大了我有点担心。请大家代祷 🙏
+                    </p>
+                    <!-- AI 整理标签 -->
+                    <div class="mt-3 flex flex-wrap gap-1.5">
+                      <span class="rounded-full bg-primary-50 px-2 py-0.5 text-xs text-primary-700">家人</span>
+                      <span class="rounded-full bg-primary-50 px-2 py-0.5 text-xs text-primary-700">健康</span>
+                      <span class="rounded-full bg-primary-50 px-2 py-0.5 text-xs text-primary-700">长辈</span>
+                    </div>
+                    <!-- 互动 -->
+                    <div class="mt-4 flex items-center gap-4 text-sm">
+                      <button class="amen-pulse flex items-center gap-1.5 rounded-full bg-accent-500/10 px-3 py-1.5 font-medium text-accent-700 hover:bg-accent-500/20">
+                        🙏 Amen · 5
+                      </button>
+                      <button class="text-ink/60 hover:text-ink">💬 4 条回应</button>
+                      <button class="ml-auto text-xs text-ink/40">设为我也代祷的事</button>
+                    </div>
+                  </div>
+                </div>
+                <!-- 回应 -->
+                <div class="ml-13 mt-4 space-y-3 border-l-2 border-ink/5 pl-4">
+                  <div class="text-sm">
+                    <span class="font-semibold">阿伟</span>
+                    <span class="text-ink/60"> 我会为阿姨的手术祷告 🙏 求主带领医生的手。</span>
+                  </div>
+                  <div class="text-sm">
+                    <span class="font-semibold">明明</span>
+                    <span class="text-ink/60"> 已经在祷告了，也请你自己保重身体。</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 动态 2 -->
+              <div class="p-6">
+                <div class="flex items-start gap-3">
+                  <div class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-sky-300 to-sky-500 text-sm text-white">W</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2">
+                      <div class="font-semibold">阿伟</div>
+                      <div class="text-xs text-ink/40">· 昨天 · 感恩见证</div>
+                    </div>
+                    <p class="mt-2 leading-relaxed">
+                      面试通过了！下周一入职。两个月的等候很煎熬，但最后一天投的简历居然有了回应 🎉
+                    </p>
+                    <div class="mt-4 flex items-center gap-4 text-sm">
+                      <button class="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1.5 font-medium text-emerald-700 hover:bg-emerald-500/20">
+                        🎉 为他喜乐 · 12
+                      </button>
+                      <button class="text-ink/60 hover:text-ink">💬 6 条回应</button>
+                      <button class="ml-auto text-xs text-ink/40">收录到见证墙</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 输入框 -->
+            <div class="border-t border-ink/5 bg-cream/40 p-4">
+              <div class="flex gap-3">
+                <div class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-cream">你</div>
+                <div class="flex-1 rounded-2xl border border-ink/10 bg-white p-3">
+                  <textarea
+                    rows="2"
+                    placeholder="想说什么？AI 可以帮你把流水账整理成感恩见证..."
+                    class="w-full resize-none bg-transparent placeholder:text-ink/30 focus:outline-none"
+                  ></textarea>
+                  <div class="mt-2 flex items-center justify-between">
+                    <div class="flex gap-2 text-xs">
+                      <button class="rounded-full bg-ink/5 px-2 py-1 hover:bg-ink/10">📷 图片</button>
+                      <button class="rounded-full bg-ink/5 px-2 py-1 hover:bg-ink/10">🎤 录音</button>
+                      <button class="rounded-full bg-primary-500/10 px-2 py-1 text-primary-700 hover:bg-primary-500/20">✨ AI 润色</button>
+                    </div>
+                    <button class="rounded-full bg-ink px-4 py-1.5 text-xs text-cream">发布</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 加入新的圈 -->
+          <article class="rounded-3xl border-2 border-dashed border-ink/15 bg-transparent p-8 text-center">
+            <div class="font-serif text-xl">想加入更多同行人？</div>
+            <p class="mt-2 text-sm text-ink/60">每个圈 3–8 人，太多反而失去亲密感。</p>
+            <div class="mt-4 flex justify-center gap-3">
+              <button class="rounded-full border border-ink/15 px-5 py-2 text-sm hover:bg-ink/5">创建新祷告圈</button>
+              <button class="rounded-full bg-ink px-5 py-2 text-sm text-cream hover:bg-primary-600">通过邀请码加入</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- 右侧：匿名守望 + 见证墙速览 -->
+        <aside class="space-y-6">
+          <!-- 匿名守望 -->
+          <div class="rounded-3xl bg-white p-6 shadow-soft">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-xl">匿名守望池</h3>
+              <span class="rounded-full bg-accent-500/10 px-2 py-0.5 text-xs text-accent-700">实时</span>
+            </div>
+            <p class="mt-1 text-xs text-ink/50">陌生人的代祷请求 · 已审核</p>
+
+            <div class="mt-4 space-y-3">
+              <div class="rounded-2xl bg-cream/60 p-3 text-sm">
+                <div class="text-xs text-ink/50">匿名 · 刚刚</div>
+                <p class="mt-1">"工作上犯了大错，明天要见 VP 说明..."</p>
+                <button class="mt-2 text-xs font-medium text-accent-700 hover:text-accent-500">🙏 我为这位弟兄/姐妹祷告</button>
+              </div>
+              <div class="rounded-2xl bg-cream/60 p-3 text-sm">
+                <div class="text-xs text-ink/50">匿名 · 12 分钟前</div>
+                <p class="mt-1">"父亲已经一年没和我说话了，我不知道怎么和好"</p>
+                <button class="mt-2 text-xs font-medium text-accent-700 hover:text-accent-500">🙏 我为这件事祷告</button>
+              </div>
+              <div class="rounded-2xl bg-cream/60 p-3 text-sm">
+                <div class="text-xs text-ink/50">匿名 · 23 分钟前</div>
+                <p class="mt-1">"老婆怀孕 28 周检查发现胎儿有问题..."</p>
+                <button class="mt-2 text-xs font-medium text-accent-700 hover:text-accent-500">🙏 我为这个家庭祷告</button>
+              </div>
+            </div>
+
+            <button class="mt-4 w-full rounded-full border border-ink/15 py-2 text-sm hover:bg-ink/5">
+              我也想匿名分享一件事 →
+            </button>
+          </div>
+
+          <!-- 见证墙速览 -->
+          <div class="rounded-3xl bg-gradient-to-br from-emerald-50 to-white p-6 shadow-soft">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-xl">本周见证</h3>
+              <a href="#" class="text-xs text-primary-500 hover:underline">全部 →</a>
+            </div>
+            <div class="mt-4 space-y-3 text-sm">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-ink/50">
+                  <div class="h-6 w-6 rounded-full bg-gradient-to-br from-amber-300 to-amber-500"></div>
+                  陈姊妹 · 美西
+                </div>
+                <p class="mt-1 font-serif text-base">"等了 3 年的孩子，终于来了"</p>
+                <div class="mt-1 text-xs text-emerald-700">12 人献上感恩</div>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 text-xs text-ink/50">
+                  <div class="h-6 w-6 rounded-full bg-gradient-to-br from-purple-300 to-purple-500"></div>
+                  Tim · 多伦多
+                </div>
+                <p class="mt-1 font-serif text-base">"婚姻濒临破裂时遇见基督"</p>
+                <div class="mt-1 text-xs text-emerald-700">47 人献上感恩</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

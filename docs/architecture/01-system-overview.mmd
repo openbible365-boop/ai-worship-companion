@@ -1,0 +1,57 @@
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Noto Sans SC, Inter, sans-serif','primaryColor':'#fdfaf5','primaryTextColor':'#1a2552','primaryBorderColor':'#3a57c4','lineColor':'#8a8fa3','secondaryColor':'#e0e7ff','tertiaryColor':'#fef3e7'}}}%%
+flowchart TB
+    subgraph Clients["客户端层"]
+        Web["Web (Next.js 15)"]
+        iOS["iOS (Expo)"]
+        Android["Android (Expo)"]
+    end
+
+    Edge["Edge Layer<br/>Cloudflare Workers<br/>(鉴权 · 限流 · KV 缓存)"]
+
+    subgraph BFF["BFF / API"]
+        TRPC["tRPC Router<br/>(类型安全)"]
+    end
+
+    subgraph Services["业务服务"]
+        Content["内容中台<br/>Payload CMS"]
+        Business["业务服务<br/>(打卡/小组/见证)"]
+        AI["AI 服务<br/>'保罗' Paul<br/>Claude + RAG"]
+    end
+
+    subgraph Data["数据层"]
+        PG[("Postgres<br/>主数据库")]
+        Redis[("Redis<br/>缓存 · 队列")]
+        Qdrant[("Qdrant<br/>向量库")]
+    end
+
+    subgraph CDN["媒体 CDN"]
+        Cloudinary["Cloudinary<br/>(图片)"]
+        Mux["Mux<br/>(视频/音频)"]
+    end
+
+    Web --> Edge
+    iOS --> Edge
+    Android --> Edge
+    Edge --> TRPC
+    TRPC --> Content
+    TRPC --> Business
+    TRPC --> AI
+    Content --> PG
+    Business --> PG
+    Business --> Redis
+    AI --> Qdrant
+    AI --> Redis
+    Content -.-> Cloudinary
+    Content -.-> Mux
+
+    classDef client fill:#e0e7ff,stroke:#3a57c4,color:#1a2552
+    classDef edge fill:#fef3e7,stroke:#c9956b,color:#5a3f25
+    classDef service fill:#fff,stroke:#3a57c4,color:#1a2552
+    classDef data fill:#1a2552,stroke:#3a57c4,color:#fff
+    classDef cdn fill:#f5f0e8,stroke:#8a6336,color:#5a3f25
+
+    class Web,iOS,Android client
+    class Edge edge
+    class Content,Business,AI service
+    class PG,Redis,Qdrant data
+    class Cloudinary,Mux cdn

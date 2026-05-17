@@ -1,0 +1,61 @@
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Noto Sans SC, Inter, sans-serif'}}}%%
+flowchart TB
+    subgraph Global["全球边缘 · Cloudflare"]
+        CF["Workers + KV<br/>(300+ 节点)"]
+    end
+
+    subgraph US["us-east · Vercel + Fly.io"]
+        VercelUS["Next.js Web<br/>(Vercel Edge)"]
+        FlyUS["Node API<br/>(Fly Machines)"]
+    end
+
+    subgraph EU["eu-west · Fly.io"]
+        FlyEU["Node API<br/>副本"]
+    end
+
+    subgraph AP["ap-east · Fly.io"]
+        FlyAP["Node API<br/>副本"]
+    end
+
+    subgraph Persistence["持久层 · 单点"]
+        Neon[("Neon Postgres<br/>主写库")]
+        NeonReplica[("Postgres 只读副本<br/>×3 区域")]
+        Upstash[("Upstash Redis<br/>全球低延迟")]
+        R2[("Cloudflare R2<br/>对象存储")]
+    end
+
+    subgraph External["外部服务"]
+        Anthropic["Anthropic API"]
+        MuxExt["Mux"]
+        ClerkExt["Clerk Auth"]
+    end
+
+    CF --> VercelUS
+    CF --> FlyUS
+    CF --> FlyEU
+    CF --> FlyAP
+
+    VercelUS --> FlyUS
+    FlyUS --> Neon
+    FlyEU --> NeonReplica
+    FlyAP --> NeonReplica
+    Neon -.复制.-> NeonReplica
+
+    FlyUS --> Upstash
+    FlyEU --> Upstash
+    FlyAP --> Upstash
+
+    FlyUS --> Anthropic
+    FlyUS --> MuxExt
+    FlyUS --> ClerkExt
+    FlyUS --> R2
+
+    classDef edge fill:#fef3e7,stroke:#c9956b,color:#5a3f25
+    classDef region fill:#e0e7ff,stroke:#3a57c4,color:#1a2552
+    classDef data fill:#1a2552,stroke:#3a57c4,color:#fff
+    classDef ext fill:#fff,stroke:#999,color:#444
+
+    class CF edge
+    class VercelUS,FlyUS,FlyEU,FlyAP region
+    class Neon,NeonReplica,Upstash,R2 data
+    class Anthropic,MuxExt,ClerkExt ext

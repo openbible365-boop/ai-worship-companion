@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WAW 敬声 · 设计 & 架构总览</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#3a57c4', 600: '#2e46a5', 700: '#243781', 900: '#1a2552' },
+              accent: { 50: '#fdf8f3', 400: '#dcae87', 500: '#c9956b', 700: '#8a6336' },
+              cream: '#fdfaf5',
+              ink: '#1a2552',
+            },
+            fontFamily: {
+              sans: ['Noto Sans SC', 'Inter', 'sans-serif'],
+              serif: ['Noto Serif SC', 'Georgia', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background:
+          radial-gradient(at 10% -10%, #fef3e7 0%, transparent 50%),
+          radial-gradient(at 90% 0%, #e9eefc 0%, transparent 50%),
+          #fdfaf5;
+        min-height: 100vh;
+      }
+      .glass { background: rgba(255,255,255,0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+      .fade-up { animation: fadeUp 0.6s cubic-bezier(0.32, 0.72, 0, 1) both; }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body class="font-sans text-ink antialiased">
+    <header class="glass sticky top-0 z-30 border-b border-ink/5">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <div class="flex items-center gap-2">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-ink text-cream font-serif text-xl font-bold">敬</div>
+          <div class="leading-tight">
+            <div class="text-sm font-semibold tracking-wider">WAW 敬声</div>
+            <div class="text-[10px] tracking-[0.2em] text-ink/50">DESIGN & ARCHITECTURE SHOWCASE</div>
+          </div>
+        </div>
+        <a href="../../README.md" class="text-sm text-ink/60 hover:text-ink">查看项目文档 →</a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-6 py-16">
+      <!-- Hero -->
+      <section class="fade-up text-center">
+        <p class="text-xs tracking-[0.3em] text-primary-500">SHOWCASE</p>
+        <h1 class="mt-3 font-serif text-5xl md:text-7xl">设计 &amp; 架构总览</h1>
+        <p class="mt-5 mx-auto max-w-2xl text-lg text-ink/60">
+          7 个原型页面 + 5 张架构图 · 把整个产品的 UI 体验和系统设计一次看清。
+        </p>
+      </section>
+
+      <!-- UI 区 -->
+      <section class="mt-20">
+        <div class="mb-8 flex items-end justify-between">
+          <div>
+            <p class="text-xs tracking-[0.3em] text-accent-500">PART 1</p>
+            <h2 class="mt-1 font-serif text-4xl">UI 设计原型</h2>
+            <p class="mt-2 text-ink/60">5 个核心模块 · 1 个移动端样机 · 全部可点</p>
+          </div>
+          <div class="hidden text-sm text-ink/40 md:block">点任意卡进入</div>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <a href="daily.html" class="fade-up group relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-br from-accent-50 to-white p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-lg">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-accent-500">Daily Walk · 主屏</p>
+            <h3 class="mt-1 font-serif text-2xl">每日同行</h3>
+            <p class="mt-3 text-sm text-ink/60">今日金句 · AI 默想 · 引导祷告 · 感恩输入 · 祷告圈 · 万国 · 福声</p>
+            <div class="absolute inset-x-6 bottom-6">
+              <div class="rounded-xl border border-ink/10 bg-white p-4 shadow-sm">
+                <p class="font-serif text-base text-ink">耶和华是我的牧者</p>
+                <p class="mt-1 text-xs text-ink/40">— 诗篇 23:1</p>
+              </div>
+            </div>
+            <div class="absolute right-4 top-4 rounded-full bg-ink px-2.5 py-1 text-[10px] font-medium text-cream">主页</div>
+          </a>
+
+          <a href="worship.html" class="fade-up group relative aspect-[4/5] overflow-hidden rounded-3xl shadow-soft transition hover:-translate-y-1 hover:shadow-lg" style="background: radial-gradient(circle at 30% 20%, #6b4f8a 0%, #2d1b4e 60%, #0a0a0f 100%);">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent"></div>
+            <div class="relative p-6 text-cream">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-accent-400">Worship · 全屏</p>
+              <h3 class="mt-1 font-serif text-2xl">敬拜时刻</h3>
+              <p class="mt-3 text-sm text-cream/70">诗歌短视频 feed · 场景化歌单 · 跟唱模式</p>
+            </div>
+            <div class="absolute inset-x-6 bottom-6">
+              <p class="font-serif text-lg leading-snug text-cream/90">主，你是我心中渴慕</p>
+              <p class="font-serif text-lg leading-snug text-cream">在你里面我得安息</p>
+            </div>
+          </a>
+
+          <a href="nations.html" class="fade-up group relative aspect-[4/5] overflow-hidden rounded-3xl bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="p-6">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-primary-500">Nations · 地图</p>
+              <h3 class="mt-1 font-serif text-2xl">万国祷告</h3>
+              <p class="mt-3 text-sm text-ink/60">世界地图 · 本周国家 · 实时祷告人数</p>
+            </div>
+            <div class="absolute inset-x-6 bottom-6 rounded-2xl bg-gradient-to-br from-primary-900 to-primary-500 p-4 text-cream">
+              <div class="flex items-center gap-2 text-2xl">🇪🇹</div>
+              <div class="mt-1 font-serif text-lg">埃塞俄比亚</div>
+              <div class="text-xs text-cream/60">12,047 人正在代祷</div>
+            </div>
+          </a>
+
+          <a href="companions.html" class="fade-up group relative aspect-[4/5] overflow-hidden rounded-3xl bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="p-6">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-primary-500">Companions · 社群</p>
+              <h3 class="mt-1 font-serif text-2xl">同行人</h3>
+              <p class="mt-3 text-sm text-ink/60">祷告圈 · 见证墙 · 匿名守望</p>
+            </div>
+            <div class="absolute inset-x-6 bottom-6 space-y-2">
+              <div class="rounded-xl bg-cream/80 p-3 text-xs">
+                <div class="text-ink/50">小琳 · 2h</div>
+                <div class="mt-1">"母亲下周做手术，请代祷 🙏"</div>
+                <div class="mt-2 inline-block rounded-full bg-accent-500/15 px-2 py-0.5 text-[10px] font-medium text-accent-700">🙏 Amen · 5</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="vog.html" class="fade-up group relative aspect-[4/5] overflow-hidden rounded-3xl shadow-soft transition hover:-translate-y-1 hover:shadow-lg" style="background: linear-gradient(135deg, #8a6336 0%, #c9956b 100%);">
+            <div class="p-6 text-cream">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-cream/80">Voice of Grace · 播客</p>
+              <h3 class="mt-1 font-serif text-2xl">福声 VOG</h3>
+              <p class="mt-3 text-sm text-cream/80">听 / 读 / 看 三态切换 · AI 摘要 · 章节</p>
+            </div>
+            <div class="absolute inset-x-6 bottom-6 rounded-2xl bg-black/30 p-4 text-cream backdrop-blur">
+              <div class="text-[10px] tracking-widest text-cream/60">EP.42</div>
+              <div class="font-serif text-lg leading-tight">当生活让你只想躺平</div>
+              <div class="mt-2 h-1 rounded-full bg-white/20">
+                <div class="h-full w-1/3 rounded-full bg-cream"></div>
+              </div>
+            </div>
+          </a>
+
+          <a href="mobile.html" class="fade-up group relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-br from-ink to-primary-600 shadow-soft transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="p-6 text-cream">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-accent-400">Mobile · 三屏样机</p>
+              <h3 class="mt-1 font-serif text-2xl">移动端 App</h3>
+              <p class="mt-3 text-sm text-cream/70">iPhone 实际尺寸 · 每日同行 / 敬拜 / 同行人</p>
+            </div>
+            <!-- 迷你手机预览 -->
+            <div class="absolute inset-x-6 bottom-6 flex justify-center gap-2">
+              <div class="h-32 w-20 rounded-xl bg-cream"></div>
+              <div class="h-32 w-20 rounded-xl bg-black/60"></div>
+              <div class="h-32 w-20 rounded-xl bg-cream"></div>
+            </div>
+            <div class="absolute right-4 top-4 rounded-full bg-cream px-2.5 py-1 text-[10px] font-medium text-ink">3 屏</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 架构区 -->
+      <section class="mt-24">
+        <div class="mb-8 flex items-end justify-between">
+          <div>
+            <p class="text-xs tracking-[0.3em] text-accent-500">PART 2</p>
+            <h2 class="mt-1 font-serif text-4xl">架构图集</h2>
+            <p class="mt-2 text-ink/60">5 张 Mermaid 图把系统讲清楚</p>
+          </div>
+        </div>
+
+        <a href="architecture.html" class="fade-up block overflow-hidden rounded-3xl bg-white p-8 shadow-soft transition hover:-translate-y-1 hover:shadow-lg md:p-12">
+          <div class="grid gap-8 md:grid-cols-2">
+            <div>
+              <h3 class="font-serif text-3xl">5 张图 · 一次看懂系统</h3>
+              <ol class="mt-6 space-y-3 text-sm">
+                <li class="flex items-start gap-3">
+                  <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-500/10 text-xs font-semibold text-primary-700">1</span>
+                  <div>
+                    <div class="font-semibold">系统总体架构</div>
+                    <div class="text-ink/60">客户端 → Edge → BFF → 三服务 → 数据层</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-500/10 text-xs font-semibold text-primary-700">2</span>
+                  <div>
+                    <div class="font-semibold">数据流 · 今日灵修生成</div>
+                    <div class="text-ink/60">缓存策略 + AI 调用时序</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-500/10 text-xs font-semibold text-primary-700">3</span>
+                  <div>
+                    <div class="font-semibold">AI 内核「保罗」</div>
+                    <div class="text-ink/60">RAG + 神学红线 + 人工抽检</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-500/10 text-xs font-semibold text-primary-700">4</span>
+                  <div>
+                    <div class="font-semibold">用户每日旅程</div>
+                    <div class="text-ink/60">早晨 / 通勤 / 工作 / 睡前 全场景</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-500/10 text-xs font-semibold text-primary-700">5</span>
+                  <div>
+                    <div class="font-semibold">部署拓扑</div>
+                    <div class="text-ink/60">三地区域 · 边缘 + 持久层 + 外部服务</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="mt-6">
+                <span class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-cream">
+                  打开架构图集 →
+                </span>
+              </div>
+            </div>
+
+            <!-- 预览缩略 -->
+            <div class="rounded-2xl border border-ink/10 bg-gradient-to-br from-primary-50/40 to-cream p-6">
+              <div class="space-y-2 font-mono text-[11px] text-ink/70">
+                <div class="rounded bg-white/80 p-2">flowchart TB</div>
+                <div class="rounded bg-white/80 p-2 ml-2">Clients --&gt; Edge</div>
+                <div class="rounded bg-white/80 p-2 ml-2">Edge --&gt; BFF</div>
+                <div class="rounded bg-white/80 p-2 ml-2">BFF --&gt; Services</div>
+                <div class="rounded bg-white/80 p-2 ml-2">Services --&gt; Data</div>
+                <div class="rounded bg-primary-500/10 p-2 ml-2 text-primary-700">classDef edge fill...</div>
+              </div>
+              <div class="mt-4 text-center text-xs text-ink/50">
+                所有图都是 Mermaid 源码，可粘进 PR / Notion / GitBook
+              </div>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <!-- 设计语言 -->
+      <section class="mt-24">
+        <div class="mb-8">
+          <p class="text-xs tracking-[0.3em] text-accent-500">PART 3</p>
+          <h2 class="mt-1 font-serif text-4xl">设计语言</h2>
+          <p class="mt-2 text-ink/60">支撑所有页面的 token · 用于跨端复用</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <!-- 主色 -->
+          <div class="rounded-2xl bg-white p-6 shadow-soft">
+            <p class="text-[10px] uppercase tracking-widest text-ink/50">主色</p>
+            <div class="mt-3 h-24 rounded-xl bg-primary-500"></div>
+            <div class="mt-3 font-mono text-sm">#3a57c4</div>
+            <div class="text-xs text-ink/50">深沉静蓝 · 信仰沉静感</div>
+          </div>
+          <!-- 辅色 -->
+          <div class="rounded-2xl bg-white p-6 shadow-soft">
+            <p class="text-[10px] uppercase tracking-widest text-ink/50">辅色</p>
+            <div class="mt-3 h-24 rounded-xl bg-accent-500"></div>
+            <div class="mt-3 font-mono text-sm">#c9956b</div>
+            <div class="text-xs text-ink/50">温暖米棕 · 突出 AI / 强调</div>
+          </div>
+          <!-- 背景 -->
+          <div class="rounded-2xl bg-white p-6 shadow-soft">
+            <p class="text-[10px] uppercase tracking-widest text-ink/50">背景</p>
+            <div class="mt-3 h-24 rounded-xl border border-ink/10 bg-cream"></div>
+            <div class="mt-3 font-mono text-sm">#fdfaf5</div>
+            <div class="text-xs text-ink/50">温暖米白 · 长阅读友好</div>
+          </div>
+          <!-- 文字 -->
+          <div class="rounded-2xl bg-white p-6 shadow-soft">
+            <p class="text-[10px] uppercase tracking-widest text-ink/50">文字</p>
+            <div class="mt-3 h-24 rounded-xl bg-ink"></div>
+            <div class="mt-3 font-mono text-sm">#1a2552</div>
+            <div class="text-xs text-ink/50">深沉静蓝 · 主文字</div>
+          </div>
+
+          <!-- 字体 -->
+          <div class="md:col-span-2 rounded-2xl bg-white p-6 shadow-soft">
+            <p class="text-[10px] uppercase tracking-widest text-ink/50">字体</p>
+            <p class="mt-3 font-serif text-3xl">耶和华是我的牧者</p>
+            <p class="text-xs text-ink/40">Noto Serif SC · 标题 · 庄重感</p>
+            <p class="mt-4 text-base">在日常中看见神的恩典 · The quick brown fox</p>
+            <p class="text-xs text-ink/40">Noto Sans SC + Inter · 正文</p>
+          </div>
+
+          <!-- 圆角 + 阴影 -->
+          <div class="md:col-span-2 rounded-2xl bg-white p-6 shadow-soft">
+            <p class="text-[10px] uppercase tracking-widest text-ink/50">形状 · 阴影</p>
+            <div class="mt-3 flex items-end gap-3">
+              <div class="grid h-16 w-16 place-items-center rounded-lg bg-primary-100 text-xs">8</div>
+              <div class="grid h-16 w-16 place-items-center rounded-xl bg-primary-100 text-xs">12</div>
+              <div class="grid h-16 w-16 place-items-center rounded-2xl bg-primary-100 text-xs">16</div>
+              <div class="grid h-16 w-16 place-items-center rounded-3xl bg-primary-100 text-xs">24</div>
+              <div class="grid h-16 w-16 place-items-center rounded-full bg-primary-100 text-xs">∞</div>
+            </div>
+            <p class="mt-3 text-xs text-ink/50">圆角阶 8/12/16/24/∞ · 阴影 soft / card</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="mt-24 border-t border-ink/10 pt-10 text-center text-sm text-ink/40">
+        全部原型可在浏览器直接打开 · 无需安装任何依赖<br/>
+        © 2026 JingSheng Community · Built with grace
+      </footer>
+    </main>
+  </body>
+</html>

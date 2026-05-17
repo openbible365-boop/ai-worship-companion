@@ -1,0 +1,28 @@
+{
+  "name": "@jswaw/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "dev": "expo start",
+    "ios": "expo run:ios",
+    "android": "expo run:android",
+    "build": "echo 'use eas build' && exit 0",
+    "lint": "echo 'mobile lint TBD'",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .expo node_modules"
+  },
+  "dependencies": {
+    "@jswaw/types": "workspace:*",
+    "expo": "~52.0.0",
+    "expo-router": "~4.0.0",
+    "expo-status-bar": "~2.0.0",
+    "react": "18.3.1",
+    "react-native": "0.76.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@types/react": "~18.3.11",
+    "typescript": "^5.6.2"
+  }
+}

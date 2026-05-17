@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>万国祷告 · WAW敬声</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#3a57c4', 600: '#2e46a5', 700: '#243781', 900: '#1a2552' },
+              accent: { 400: '#dcae87', 500: '#c9956b', 700: '#8a6336' },
+              cream: '#fdfaf5',
+              ink: '#1a2552',
+            },
+            fontFamily: {
+              sans: ['Noto Sans SC', 'Inter', 'sans-serif'],
+              serif: ['Noto Serif SC', 'Georgia', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background:
+          radial-gradient(at 10% -10%, #fef3e7 0%, transparent 50%),
+          radial-gradient(at 90% 0%, #e9eefc 0%, transparent 50%),
+          #fdfaf5;
+        min-height: 100vh;
+      }
+      .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+      .country-glow { animation: glow 2.5s ease-in-out infinite; }
+      @keyframes glow {
+        0%, 100% { filter: drop-shadow(0 0 6px rgba(201,149,107,0.5)); }
+        50% { filter: drop-shadow(0 0 16px rgba(201,149,107,0.95)); }
+      }
+      .ping-dot { animation: pingDot 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+      @keyframes pingDot {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(2.5); opacity: 0; }
+      }
+    </style>
+  </head>
+  <body class="font-sans text-ink antialiased">
+    <header class="glass sticky top-0 z-30 border-b border-ink/5">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="grid h-9 w-9 place-items-center rounded-xl bg-ink text-cream font-serif text-lg font-bold">敬</div>
+          <div class="text-sm font-semibold tracking-wider">WAW 敬声</div>
+        </a>
+        <nav class="hidden gap-1 text-sm md:flex">
+          <a href="daily.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">每日同行</a>
+          <a href="worship.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">敬拜时刻</a>
+          <a href="nations.html" class="rounded-full bg-ink/5 px-4 py-2 font-medium">万国祷告</a>
+          <a href="companions.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">同行人</a>
+          <a href="vog.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">福声 VOG</a>
+        </nav>
+        <div class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-accent-400 to-accent-700 text-sm font-semibold text-white">JS</div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-6 py-10">
+      <section class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs tracking-[0.3em] text-primary-500">PRAY FOR NATIONS</p>
+          <h1 class="mt-2 font-serif text-4xl md:text-5xl">本周为埃塞俄比亚祷告</h1>
+          <p class="mt-2 text-ink/60">第 20 周 · 已有 <span class="font-semibold text-ink">12,047</span> 位同行人加入</p>
+        </div>
+        <button class="rounded-full bg-ink px-6 py-3 text-cream hover:bg-primary-600">
+          🙏 我为这个国家祷告
+        </button>
+      </section>
+
+      <!-- 世界地图 -->
+      <section class="mt-8 overflow-hidden rounded-3xl bg-white p-6 shadow-soft md:p-10">
+        <div class="relative aspect-[16/9] w-full">
+          <!-- 简化世界地图 SVG -->
+          <svg viewBox="0 0 1000 500" class="absolute inset-0 h-full w-full">
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e0e7ff" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="1000" height="500" fill="url(#grid)"/>
+
+            <!-- 大陆轮廓（高度简化） -->
+            <g fill="#e8eaf0" stroke="#c5cdd9" stroke-width="0.5">
+              <!-- 北美 -->
+              <path d="M 80,80 Q 60,60 80,40 L 240,30 Q 290,40 280,80 L 270,170 Q 240,200 200,210 L 130,220 Q 100,200 90,150 Z"/>
+              <!-- 南美 -->
+              <path d="M 240,240 Q 230,220 260,220 L 310,230 Q 330,260 320,320 L 290,420 Q 270,440 250,420 L 240,360 Z"/>
+              <!-- 欧洲 -->
+              <path d="M 470,90 Q 460,70 490,70 L 560,75 Q 580,90 570,120 L 540,150 Q 510,160 490,150 Z"/>
+              <!-- 亚洲 -->
+              <path d="M 580,80 Q 570,60 620,55 L 870,70 Q 900,90 880,140 L 820,200 Q 760,220 700,200 L 620,180 Q 590,160 580,120 Z"/>
+              <!-- 大洋洲 -->
+              <path d="M 800,330 Q 780,320 820,315 L 880,320 Q 900,335 880,360 L 830,370 Q 800,360 800,340 Z"/>
+              <!-- 非洲 -->
+              <path d="M 490,180 Q 480,170 510,170 L 570,175 Q 595,195 590,240 L 580,310 Q 550,360 520,350 L 490,310 Q 470,250 480,210 Z"/>
+            </g>
+
+            <!-- 高亮埃塞俄比亚 -->
+            <g class="country-glow">
+              <circle cx="560" cy="245" r="14" fill="#c9956b" opacity="0.95"/>
+              <circle cx="560" cy="245" r="6" fill="#fdfaf5"/>
+              <circle cx="560" cy="245" r="14" fill="none" stroke="#c9956b" stroke-width="2" class="ping-dot" style="transform-origin: 560px 245px;"/>
+            </g>
+
+            <!-- 全球祷告热点（其他参与点） -->
+            <circle cx="180" cy="130" r="3" fill="#3a57c4" opacity="0.6"/>
+            <circle cx="220" cy="160" r="3" fill="#3a57c4" opacity="0.6"/>
+            <circle cx="510" cy="100" r="3" fill="#3a57c4" opacity="0.6"/>
+            <circle cx="700" cy="160" r="4" fill="#3a57c4" opacity="0.7"/>
+            <circle cx="780" cy="180" r="3" fill="#3a57c4" opacity="0.6"/>
+            <circle cx="850" cy="340" r="3" fill="#3a57c4" opacity="0.6"/>
+            <circle cx="280" cy="310" r="3" fill="#3a57c4" opacity="0.6"/>
+          </svg>
+
+          <!-- 信息浮窗 -->
+          <div class="absolute right-4 top-4 max-w-xs rounded-2xl bg-white/95 p-4 shadow-lg backdrop-blur">
+            <div class="flex items-center gap-2 text-xs text-accent-700">
+              <span class="text-lg">🇪🇹</span> 埃塞俄比亚 · Ethiopia
+            </div>
+            <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <div class="text-ink/50">人口</div>
+                <div class="font-semibold">1.27 亿</div>
+              </div>
+              <div>
+                <div class="text-ink/50">基督徒占比</div>
+                <div class="font-semibold">62%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三栏：背景简报 / 代祷要点 / 实时祷告 -->
+      <section class="mt-8 grid gap-6 md:grid-cols-3">
+        <article class="rounded-3xl bg-white p-6 shadow-soft">
+          <div class="text-xs uppercase tracking-[0.3em] text-accent-500">背景简报</div>
+          <h3 class="mt-2 font-serif text-xl">AI 整理 · 一分钟读懂</h3>
+          <p class="mt-4 text-sm leading-relaxed text-ink/80">
+            埃塞俄比亚是非洲东北部的内陆国，也是世界上历史最悠久的基督教国家之一。
+            福音派教会近 20 年增长迅速，约 2200 万信徒。
+            但 2020 年以来，北部提格雷地区冲突让大量信徒流离失所，
+            许多教会和神学院被迫停摆。
+          </p>
+          <div class="mt-3 text-xs text-ink/40">来源：Operation World · 2025 数据 · AI 摘要</div>
+        </article>
+
+        <article class="rounded-3xl bg-gradient-to-br from-primary-50/50 to-white p-6 shadow-soft">
+          <div class="text-xs uppercase tracking-[0.3em] text-primary-500">本周代祷要点</div>
+          <h3 class="mt-2 font-serif text-xl">5 个具体方向</h3>
+          <ol class="mt-4 space-y-3 text-sm">
+            <li class="flex gap-3">
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary-500 text-xs text-white">1</span>
+              <span>提格雷地区流离失所的教会能够重建</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary-500 text-xs text-white">2</span>
+              <span>政府与各族裔之间能够达成持久和平</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary-500 text-xs text-white">3</span>
+              <span>当地传道人在压力下仍能忠心服侍</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary-500 text-xs text-white">4</span>
+              <span>新一代年轻信徒被装备为下一代领袖</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary-500 text-xs text-white">5</span>
+              <span>福音能向偏远的少数民族地区传播</span>
+            </li>
+          </ol>
+        </article>
+
+        <article class="rounded-3xl bg-ink p-6 text-cream shadow-soft">
+          <div class="text-xs uppercase tracking-[0.3em] text-accent-400">实时祷告</div>
+          <h3 class="mt-2 font-serif text-xl">同行人正在祷告</h3>
+
+          <div class="mt-5 space-y-3">
+            <div class="flex items-center gap-3 text-sm">
+              <div class="grid h-8 w-8 place-items-center rounded-full bg-rose-500/80 text-xs">L</div>
+              <div class="flex-1 truncate">小琳 · 2 分钟前</div>
+              <span class="text-xs text-cream/60">🙏</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <div class="grid h-8 w-8 place-items-center rounded-full bg-sky-500/80 text-xs">W</div>
+              <div class="flex-1 truncate">阿伟 · 5 分钟前</div>
+              <span class="text-xs text-cream/60">🙏</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <div class="grid h-8 w-8 place-items-center rounded-full bg-emerald-500/80 text-xs">M</div>
+              <div class="flex-1 truncate">明明 · 8 分钟前</div>
+              <span class="text-xs text-cream/60">🙏</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <div class="grid h-8 w-8 place-items-center rounded-full bg-amber-500/80 text-xs">+</div>
+              <div class="flex-1 truncate text-cream/70">其他 12,044 位同行人...</div>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl bg-white/10 p-4 text-sm leading-relaxed">
+            "求主使祢的教会，在患难中仍能彼此联结、彼此服侍。
+            愿提格雷的弟兄姐妹经历祢真实的同在。"
+          </div>
+          <div class="mt-2 text-right text-xs text-cream/50">— 本周引导祷文 · AI 辅助生成</div>
+        </article>
+      </section>
+
+      <!-- 过往国家 -->
+      <section class="mt-12">
+        <div class="mb-4 flex items-end justify-between">
+          <h2 class="font-serif text-2xl">过往代祷国家</h2>
+          <a href="#" class="text-sm text-primary-500 hover:underline">全部 →</a>
+        </div>
+        <div class="grid gap-3 md:grid-cols-4">
+          <a class="group rounded-2xl border border-ink/10 bg-white p-4 hover:border-primary-500" href="#">
+            <div class="text-2xl">🇵🇰</div>
+            <div class="mt-2 font-serif text-lg">巴基斯坦</div>
+            <div class="text-xs text-ink/50">第 19 周 · 9,832 人代祷</div>
+          </a>
+          <a class="group rounded-2xl border border-ink/10 bg-white p-4 hover:border-primary-500" href="#">
+            <div class="text-2xl">🇲🇳</div>
+            <div class="mt-2 font-serif text-lg">蒙古</div>
+            <div class="text-xs text-ink/50">第 18 周 · 7,415 人代祷</div>
+          </a>
+          <a class="group rounded-2xl border border-ink/10 bg-white p-4 hover:border-primary-500" href="#">
+            <div class="text-2xl">🇮🇷</div>
+            <div class="mt-2 font-serif text-lg">伊朗</div>
+            <div class="text-xs text-ink/50">第 17 周 · 14,209 人代祷</div>
+          </a>
+          <a class="group rounded-2xl border border-ink/10 bg-white p-4 hover:border-primary-500" href="#">
+            <div class="text-2xl">🇰🇭</div>
+            <div class="mt-2 font-serif text-lg">柬埔寨</div>
+            <div class="text-xs text-ink/50">第 16 周 · 6,704 人代祷</div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

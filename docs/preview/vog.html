@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>福声 VOG · WAW敬声</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#3a57c4', 600: '#2e46a5', 700: '#243781', 900: '#1a2552' },
+              accent: { 400: '#dcae87', 500: '#c9956b', 700: '#8a6336' },
+              cream: '#fdfaf5',
+              ink: '#1a2552',
+            },
+            fontFamily: {
+              sans: ['Noto Sans SC', 'Inter', 'sans-serif'],
+              serif: ['Noto Serif SC', 'Georgia', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background:
+          radial-gradient(at 10% -10%, #fef3e7 0%, transparent 50%),
+          radial-gradient(at 90% 0%, #e9eefc 0%, transparent 50%),
+          #fdfaf5;
+        min-height: 100vh;
+      }
+      .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+      .progress-shimmer { background: linear-gradient(90deg, #c9956b 0%, #dcae87 50%, #c9956b 100%); background-size: 200% 100%; animation: shimmer 2.5s linear infinite; }
+      @keyframes shimmer { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+      .waveform-bar { animation: waveform 2s ease-in-out infinite; transform-origin: center; }
+      @keyframes waveform { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+    </style>
+  </head>
+  <body class="font-sans text-ink antialiased">
+    <header class="glass sticky top-0 z-30 border-b border-ink/5">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="grid h-9 w-9 place-items-center rounded-xl bg-ink text-cream font-serif text-lg font-bold">敬</div>
+          <div class="text-sm font-semibold tracking-wider">WAW 敬声</div>
+        </a>
+        <nav class="hidden gap-1 text-sm md:flex">
+          <a href="daily.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">每日同行</a>
+          <a href="worship.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">敬拜时刻</a>
+          <a href="nations.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">万国祷告</a>
+          <a href="companions.html" class="rounded-full px-4 py-2 text-ink/60 hover:bg-ink/5">同行人</a>
+          <a href="vog.html" class="rounded-full bg-ink/5 px-4 py-2 font-medium">福声 VOG</a>
+        </nav>
+        <div class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-accent-400 to-accent-700 text-sm font-semibold text-white">JS</div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-6 py-10">
+      <section class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs tracking-[0.3em] text-primary-500">VOICE OF GRACE</p>
+          <h1 class="mt-2 font-serif text-4xl md:text-5xl">福声 VOG</h1>
+          <p class="mt-2 text-ink/60">听·读·看 三态切换。让福音随你而行。</p>
+        </div>
+        <div class="flex gap-2 text-sm">
+          <button class="rounded-full bg-ink px-4 py-2 text-cream">订阅</button>
+          <button class="rounded-full border border-ink/15 px-4 py-2 hover:bg-ink/5">Apple Podcasts</button>
+          <button class="rounded-full border border-ink/15 px-4 py-2 hover:bg-ink/5">Spotify</button>
+        </div>
+      </section>
+
+      <!-- 当前正在播放卡 -->
+      <article class="mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-accent-700 to-accent-500 text-cream shadow-card">
+        <div class="grid gap-6 p-8 md:grid-cols-[14rem_1fr] md:p-10">
+          <!-- 封面 -->
+          <div class="relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-br from-primary-900 to-primary-500">
+            <div class="absolute inset-0 grid place-items-center">
+              <div class="font-serif text-5xl">EP.42</div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 bg-black/40 p-3 text-center text-xs backdrop-blur">
+              当生活让你只想躺平
+            </div>
+          </div>
+          <!-- 信息 + 控件 -->
+          <div class="flex flex-col">
+            <div class="text-xs uppercase tracking-[0.3em] text-cream/60">EP.42 · 当前播放</div>
+            <h2 class="mt-2 font-serif text-3xl md:text-4xl">当生活让你只想躺平</h2>
+            <p class="mt-2 text-cream/80">陈牧师 × 心理咨询师 林老师 · 27 分钟</p>
+
+            <!-- 三态切换 -->
+            <div class="mt-5 inline-flex rounded-full bg-white/10 p-1 self-start">
+              <button class="rounded-full bg-cream px-4 py-1.5 text-sm font-medium text-ink">🎧 听</button>
+              <button class="rounded-full px-4 py-1.5 text-sm text-cream/70 hover:bg-white/10">📖 读</button>
+              <button class="rounded-full px-4 py-1.5 text-sm text-cream/70 hover:bg-white/10">🎥 看</button>
+            </div>
+
+            <!-- 波形进度 -->
+            <div class="mt-6 flex h-12 items-center gap-0.5">
+              <span class="waveform-bar h-3 w-1 rounded-full bg-cream"></span>
+              <span class="waveform-bar h-5 w-1 rounded-full bg-cream" style="animation-delay:.1s"></span>
+              <span class="waveform-bar h-8 w-1 rounded-full bg-cream" style="animation-delay:.15s"></span>
+              <span class="waveform-bar h-6 w-1 rounded-full bg-cream" style="animation-delay:.2s"></span>
+              <span class="waveform-bar h-10 w-1 rounded-full bg-cream" style="animation-delay:.25s"></span>
+              <span class="waveform-bar h-7 w-1 rounded-full bg-cream" style="animation-delay:.3s"></span>
+              <span class="waveform-bar h-4 w-1 rounded-full bg-cream" style="animation-delay:.35s"></span>
+              <span class="waveform-bar h-9 w-1 rounded-full bg-cream" style="animation-delay:.4s"></span>
+              <span class="waveform-bar h-6 w-1 rounded-full bg-cream" style="animation-delay:.45s"></span>
+              <span class="waveform-bar h-3 w-1 rounded-full bg-cream/30"></span>
+              <span class="waveform-bar h-7 w-1 rounded-full bg-cream/30"></span>
+              <span class="waveform-bar h-5 w-1 rounded-full bg-cream/30"></span>
+              <span class="waveform-bar h-4 w-1 rounded-full bg-cream/30"></span>
+              <span class="waveform-bar h-9 w-1 rounded-full bg-cream/30"></span>
+              <span class="waveform-bar h-6 w-1 rounded-full bg-cream/30"></span>
+              <span class="waveform-bar h-2 w-1 rounded-full bg-cream/30"></span>
+              <span class="waveform-bar h-8 w-1 rounded-full bg-cream/30"></span>
+              <span class="waveform-bar h-5 w-1 rounded-full bg-cream/30"></span>
+              <span class="waveform-bar h-7 w-1 rounded-full bg-cream/30"></span>
+              <span class="waveform-bar h-4 w-1 rounded-full bg-cream/30"></span>
+            </div>
+            <div class="mt-1 flex justify-between text-xs text-cream/60">
+              <span>8:42</span>
+              <span>剩余 18:21</span>
+            </div>
+
+            <!-- 控件 -->
+            <div class="mt-5 flex items-center gap-5">
+              <button class="text-cream/60 hover:text-cream">⏮ 30s</button>
+              <button class="grid h-14 w-14 place-items-center rounded-full bg-cream text-accent-700 hover:scale-105">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+              </button>
+              <button class="text-cream/60 hover:text-cream">30s ⏭</button>
+              <div class="ml-auto flex gap-2 text-xs">
+                <button class="rounded-full bg-white/10 px-3 py-1.5 hover:bg-white/20">1.0×</button>
+                <button class="rounded-full bg-white/10 px-3 py-1.5 hover:bg-white/20">💾</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI 摘要 + 章节 -->
+        <div class="grid divide-cream/10 border-t border-cream/10 md:grid-cols-2 md:divide-x">
+          <div class="p-6 md:p-8">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="rounded-full bg-cream/15 px-2 py-0.5">AI 摘要</span>
+              <span class="text-cream/60">3 个核心观点</span>
+            </div>
+            <ul class="mt-4 space-y-3 text-sm leading-relaxed">
+              <li class="flex gap-2">
+                <span class="font-serif text-accent-400">①</span>
+                "躺平"不是懒惰，是一种被现代节奏压垮后的合理反应。
+              </li>
+              <li class="flex gap-2">
+                <span class="font-serif text-accent-400">②</span>
+                安息日不是奖励，是必需——神为我们设立的，不是为了表现良好的人。
+              </li>
+              <li class="flex gap-2">
+                <span class="font-serif text-accent-400">③</span>
+                先允许自己被牧养，再去牧养别人。
+              </li>
+            </ul>
+          </div>
+          <div class="p-6 md:p-8">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="rounded-full bg-cream/15 px-2 py-0.5">章节</span>
+              <span class="text-cream/60">点击跳转</span>
+            </div>
+            <div class="mt-4 space-y-2 text-sm">
+              <button class="flex w-full items-center justify-between rounded-lg bg-cream/10 px-3 py-2 text-left">
+                <span>00:00 · 开场 / 你这周还好吗？</span>
+                <span class="text-xs text-cream/60">3:21</span>
+              </button>
+              <button class="flex w-full items-center justify-between rounded-lg bg-cream px-3 py-2 text-left font-medium text-ink">
+                <span>03:21 · 躺平这件事 ▶</span>
+                <span class="text-xs">7:55</span>
+              </button>
+              <button class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-cream/10">
+                <span>11:16 · 安息日是恩典不是律法</span>
+                <span class="text-xs text-cream/60">9:08</span>
+              </button>
+              <button class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-cream/10">
+                <span>20:24 · 一个可以今天做的小动作</span>
+                <span class="text-xs text-cream/60">6:39</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 最近期数列表 -->
+      <section class="mt-10">
+        <div class="mb-4 flex items-end justify-between">
+          <h2 class="font-serif text-2xl">最近期数</h2>
+          <div class="flex gap-2 text-xs">
+            <button class="rounded-full bg-ink/5 px-3 py-1.5">全部</button>
+            <button class="rounded-full px-3 py-1.5 text-ink/60 hover:bg-ink/5">焦虑</button>
+            <button class="rounded-full px-3 py-1.5 text-ink/60 hover:bg-ink/5">家庭</button>
+            <button class="rounded-full px-3 py-1.5 text-ink/60 hover:bg-ink/5">职场</button>
+            <button class="rounded-full px-3 py-1.5 text-ink/60 hover:bg-ink/5">慕道</button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <article class="group flex gap-4 rounded-2xl bg-white p-4 shadow-soft hover:border-primary-500">
+            <div class="grid h-20 w-20 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-900 font-serif text-white">EP.41</div>
+            <div class="min-w-0 flex-1">
+              <div class="font-serif text-lg">安息日不是奖励，是必需</div>
+              <div class="mt-1 text-sm text-ink/60">林师母 · 19 分钟</div>
+              <div class="mt-2 flex gap-1">
+                <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">安息</span>
+                <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">家庭</span>
+                <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">实践</span>
+              </div>
+            </div>
+            <button class="self-center grid h-10 w-10 place-items-center rounded-full bg-ink/5 group-hover:bg-ink group-hover:text-cream">
+              ▶
+            </button>
+          </article>
+
+          <article class="group flex gap-4 rounded-2xl bg-white p-4 shadow-soft hover:border-primary-500">
+            <div class="grid h-20 w-20 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-900 font-serif text-white">EP.40</div>
+            <div class="min-w-0 flex-1">
+              <div class="font-serif text-lg">从慕道到受洗：一位设计师的两年</div>
+              <div class="mt-1 text-sm text-ink/60">访谈：Sandy · 34 分钟</div>
+              <div class="mt-2 flex gap-1">
+                <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">见证</span>
+                <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">慕道</span>
+              </div>
+            </div>
+            <button class="self-center grid h-10 w-10 place-items-center rounded-full bg-ink/5 group-hover:bg-ink group-hover:text-cream">
+              ▶
+            </button>
+          </article>
+
+          <article class="group flex gap-4 rounded-2xl bg-white p-4 shadow-soft hover:border-primary-500">
+            <div class="grid h-20 w-20 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-rose-500 to-rose-900 font-serif text-white">EP.39</div>
+            <div class="min-w-0 flex-1">
+              <div class="font-serif text-lg">当孩子对信仰说"不"</div>
+              <div class="mt-1 text-sm text-ink/60">陈牧师 + 三位父母圆桌 · 41 分钟</div>
+              <div class="mt-2 flex gap-1">
+                <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">家庭</span>
+                <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">青少年</span>
+              </div>
+            </div>
+            <button class="self-center grid h-10 w-10 place-items-center rounded-full bg-ink/5 group-hover:bg-ink group-hover:text-cream">
+              ▶
+            </button>
+          </article>
+
+          <article class="group flex gap-4 rounded-2xl bg-white p-4 shadow-soft hover:border-primary-500">
+            <div class="grid h-20 w-20 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-900 font-serif text-white">EP.38</div>
+            <div class="min-w-0 flex-1">
+              <div class="font-serif text-lg">职场上的我和教会里的我，是同一个人吗？</div>
+              <div class="mt-1 text-sm text-ink/60">主持 + 大厂工程师小组 · 28 分钟</div>
+              <div class="mt-2 flex gap-1">
+                <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">职场</span>
+                <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px]">身份</span>
+              </div>
+            </div>
+            <button class="self-center grid h-10 w-10 place-items-center rounded-full bg-ink/5 group-hover:bg-ink group-hover:text-cream">
+              ▶
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "P01",
+    "name": "职场新人",
+    "life_stage": "growing",
+    "recent_moods": ["anxious", "lonely"],
+    "recent_topics": ["工作压力", "和上司沟通困难", "睡不好"],
+    "life_situation": "毕业一年的程序员，刚换工作进入大厂，每天加班到晚上 10 点，感觉融不进同事圈子"
+  },
+  {
+    "id": "P02",
+    "name": "产后妈妈",
+    "life_stage": "mature",
+    "recent_moods": ["weary", "grateful", "lonely"],
+    "recent_topics": ["孩子哭夜", "和先生意见不合", "想念曾经的工作"],
+    "life_situation": "产后第 3 个月的全职妈妈，每天被娃哄睡和喂奶填满，感受到神的恩典但也时常情绪低落"
+  },
+  {
+    "id": "P03",
+    "name": "海外留学生",
+    "life_stage": "new-believer",
+    "recent_moods": ["confused", "hopeful"],
+    "recent_topics": ["不会做决定", "想家", "教会朋友邀请去聚会"],
+    "life_situation": "在美国读研究生第二年，半年前刚受洗，对很多基督教概念似懂非懂，文化和信仰双重适应中"
+  },
+  {
+    "id": "P04",
+    "name": "退休长辈",
+    "life_stage": "mature",
+    "recent_moods": ["grateful", "weary"],
+    "recent_topics": ["孙子高考", "膝盖疼", "和小组弟兄姐妹一起服侍"],
+    "life_situation": "62 岁退休教师，信主 30 年，身体开始有小毛病，在教会负责诗班，感受到自己慢慢变老"
+  },
+  {
+    "id": "P05",
+    "name": "慕道友设计师",
+    "life_stage": "seeker",
+    "recent_moods": ["curious", "skeptical"],
+    "recent_topics": ["朋友邀请来看圣经", "对教义有疑问", "工作意义感缺失"],
+    "life_situation": "30 岁独立设计师，被朋友邀请用了这个 App，对'敬拜'、'恩典'等词陌生，仍在观察基督信仰是否真实"
+  },
+  {
+    "id": "P06",
+    "name": "面临裁员的中年人",
+    "life_stage": "growing",
+    "recent_moods": ["anxious", "angry", "hopeless"],
+    "recent_topics": ["公司传裁员", "房贷", "孩子才上小学", "求职被拒"],
+    "life_situation": "42 岁工程师，公司近半年传裁员消息，已经投了几十份简历都没回应，对未来感到深深无力"
+  },
+  {
+    "id": "P07",
+    "name": "正在交往的年轻人",
+    "life_stage": "growing",
+    "recent_moods": ["joyful", "anxious"],
+    "recent_topics": ["女友家人不信主", "考虑结婚", "金钱观差异"],
+    "life_situation": "27 岁男青年，和女友交往两年，开始思考结婚，但她家人不太接受基督徒，自己也在摸索如何在恋爱中活出信仰"
+  },
+  {
+    "id": "P08",
+    "name": "经历亲人离世的同工",
+    "life_stage": "minister",
+    "recent_moods": ["sad", "weary", "hopeful"],
+    "recent_topics": ["母亲上周去世", "教会主日服侍排班", "兄弟姐妹的安慰"],
+    "life_situation": "教会小组长，母亲一周前因病去世，自己一边消化哀伤一边还要主持小组聚会，外表坚强但内心很疲惫"
+  }
+]
